@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "author": "Kelompok Smart Trash Bin",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": -200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": -180,
+      "left": 0,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": -160,
+      "left": 240,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:VIN",
+      "bb1:tp.1",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "bb1:tn.1",
+      "black",
+      []
+    ],
+    [
+      "sonar:VCC",
+      "bb1:tp.5",
+      "red",
+      []
+    ],
+    [
+      "sonar:GND",
+      "bb1:tn.5",
+      "black",
+      []
+    ],
+    [
+      "sonar:TRIG",
+      "esp:D5",
+      "blue",
+      []
+    ],
+    [
+      "sonar:ECHO",
+      "esp:D18",
+      "purple",
+      []
+    ],
+    [
+      "servo:V+",
+      "bb1:tp.20",
+      "red",
+      []
+    ],
+    [
+      "servo:GND",
+      "bb1:tn.20",
+      "black",
+      []
+    ],
+    [
+      "servo:PWM",
+      "esp:D13",
+      "orange",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
